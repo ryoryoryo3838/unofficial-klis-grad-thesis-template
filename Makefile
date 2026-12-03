@@ -16,7 +16,7 @@ abstract: $(BUILD)/abstract.pdf
 # 中間 .typ をプロジェクト直下扱い（stdin）で渡すので、図や .bib のパスはプロジェクトルート基準で書ける
 $(BUILD)/thesis.pdf: metadata.yaml $(CHAPTERS) $(KLIS) $(wildcard *.bib) $(wildcard figures/*)
 	@mkdir -p $(BUILD)
-	$(PANDOC) $(PANDOC_OPTS) --template=klis/thesis.typ --lua-filter=klis/crossref.lua --lua-filter=klis/endnotes.lua $(CHAPTERS) \
+	$(PANDOC) $(PANDOC_OPTS) --template=klis/thesis.typ --lua-filter=klis/crossref.lua --lua-filter=klis/citeyear.lua --lua-filter=klis/endnotes.lua $(CHAPTERS) \
 	  | $(TYPST) compile --root . - $@
 
 $(BUILD)/abstract.pdf: metadata.yaml abstract.md $(KLIS)
@@ -31,7 +31,7 @@ count:
 # デバッグ用：Pandoc が生成した Typst ソースを確認する
 typ:
 	@mkdir -p $(BUILD)
-	$(PANDOC) $(PANDOC_OPTS) --template=klis/thesis.typ --lua-filter=klis/crossref.lua --lua-filter=klis/endnotes.lua $(CHAPTERS) -o $(BUILD)/thesis.typ
+	$(PANDOC) $(PANDOC_OPTS) --template=klis/thesis.typ --lua-filter=klis/crossref.lua --lua-filter=klis/citeyear.lua --lua-filter=klis/endnotes.lua $(CHAPTERS) -o $(BUILD)/thesis.typ
 
 # README 用の組版例（examples/）を作り直す（pdftoppm が必要）
 examples: thesis abstract
