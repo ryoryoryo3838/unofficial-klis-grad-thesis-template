@@ -1,0 +1,193 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-11-21T08:18:15Z",
+      "resolved": "github:NixOS/nixpkgs/93a9ed0a866099a230ed5146a5bb7d16fd5c9b14?lastModified=1795249095"
+    },
+    "gnumake@latest": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#gnumake",
+      "source": "devbox-search",
+      "version": "4.4.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/p8p9kvbkmhgw84axmqjkva931gf3hc6d-gnumake-4.4.1",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/b5zn1wqbni8ha8gflm1n1i498yjmxlmr-gnumake-4.4.1-man",
+              "default": true
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/xbvnmcmc39wagw5a6l2f06wdd71810cj-gnumake-4.4.1-doc"
+            },
+            {
+              "name": "info",
+              "path": "/nix/store/hc41y6xdcilm2fi1lvr4y2vpwamsf0d7-gnumake-4.4.1-info"
+            }
+          ],
+          "store_path": "/nix/store/p8p9kvbkmhgw84axmqjkva931gf3hc6d-gnumake-4.4.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/6d8nbrnk1hsqjb8lwh7d2l126ggcwj84-gnumake-4.4.1",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/ai91svcwiyg660k307gjw7vvpwgl6h7f-gnumake-4.4.1-man",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/x450fzw9j1lmllrsicxxw6pczjg0hz5g-gnumake-4.4.1-debug"
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/slr9hz85aax60vcj9ap0ngaggjswmhkb-gnumake-4.4.1-doc"
+            },
+            {
+              "name": "info",
+              "path": "/nix/store/z3rcbrr336naxp8pnrfpfycab5r7bvqf-gnumake-4.4.1-info"
+            }
+          ],
+          "store_path": "/nix/store/6d8nbrnk1hsqjb8lwh7d2l126ggcwj84-gnumake-4.4.1"
+        },
+        "x86_64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/0bg5b97b9hbhz8907bfcrch1i116xppa-gnumake-4.4.1",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/wb4yn3d7vmi1hr4f8pz38rjvcl7f70ma-gnumake-4.4.1-man",
+              "default": true
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/3b9cjf16jx4ncpp3b4k6m8q01nxsrw1n-gnumake-4.4.1-doc"
+            },
+            {
+              "name": "info",
+              "path": "/nix/store/rriz5p4q8a6sca7sw3p3js1m5dl09ia8-gnumake-4.4.1-info"
+            }
+          ],
+          "store_path": "/nix/store/0bg5b97b9hbhz8907bfcrch1i116xppa-gnumake-4.4.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/k9pmppn7xcyvnbd4i5n54sgdljc88da9-gnumake-4.4.1",
+              "default": true
+            },
+            {
+              "name": "man",
+              "path": "/nix/store/a9ax2yz4p2p1kb20brnj9z4pdjy9bzk0-gnumake-4.4.1-man",
+              "default": true
+            },
+            {
+              "name": "debug",
+              "path": "/nix/store/vl5qvwmfcnhs31xagl5k3q9dn8qivmpw-gnumake-4.4.1-debug"
+            },
+            {
+              "name": "doc",
+              "path": "/nix/store/rl150r47hghb660vv7qn92f5dja97li2-gnumake-4.4.1-doc"
+            },
+            {
+              "name": "info",
+              "path": "/nix/store/d70pbgg7z75zzq0hp9mrzsrr8flph3sx-gnumake-4.4.1-info"
+            }
+          ],
+          "store_path": "/nix/store/k9pmppn7xcyvnbd4i5n54sgdljc88da9-gnumake-4.4.1"
+        }
+      }
+    },
+    "pandoc@latest": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#pandoc",
+      "source": "devbox-search",
+      "version": "3.11",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/xbbj3zmcyrsflckmd5cb8pqgglslhcw3-pandoc-cli-3.11",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/xbbj3zmcyrsflckmd5cb8pqgglslhcw3-pandoc-cli-3.11"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/6cpy5f94g58fvyv4kli5zl1w0sqf86f6-pandoc-cli-3.11",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/6cpy5f94g58fvyv4kli5zl1w0sqf86f6-pandoc-cli-3.11"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/6r3v480rk2fakbxcmlh9n138s54h9r3f-pandoc-cli-3.11",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/6r3v480rk2fakbxcmlh9n138s54h9r3f-pandoc-cli-3.11"
+        }
+      }
+    },
+    "typst@latest": {
+      "last_modified": "2026-11-30T15:28:41Z",
+      "resolved": "github:NixOS/nixpkgs/19160084b0cc42000496021458929aa1b5c34f81#typst",
+      "source": "devbox-search",
+      "version": "0.15.1",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/2bykywf7vxc8a570g1k6jr0vip29nb79-typst-0.15.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/2bykywf7vxc8a570g1k6jr0vip29nb79-typst-0.15.1"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/qqz2wwx5j0k7ak3399nj6h1h52qafkcr-typst-0.15.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/qqz2wwx5j0k7ak3399nj6h1h52qafkcr-typst-0.15.1"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/rpjxn318l71vbv20c6m06ia97s7hxfyz-typst-0.15.1",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/rpjxn318l71vbv20c6m06ia97s7hxfyz-typst-0.15.1"
+        }
+      }
+    }
+  }
+}

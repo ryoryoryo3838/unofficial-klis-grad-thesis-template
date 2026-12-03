@@ -1,0 +1,25 @@
+# ---- 標題紙（様式 1）と抄録（様式 2）に使う情報 ----
+title: 大学図書館におけるCiNiiの利用
+subtitle: 筑波大学附属図書館における事例調査   # 不要なら行ごと削除
+date: 20XX年3月          # 単位取得予定年月（3月 または 9月）
+student-id: "20XXXXXXX"   # 学籍番号（先頭の 0 を落とさないよう引用符で囲む）
+author: 春日 花子
+supervisor: 筑波 一郎     # 抄録に記載する指導教員名
+# affiliation:            # 既定値は「筑波大学情報学群／知識情報・図書館学類」
+#   - 筑波大学情報学群
+#   - 知識情報・図書館学類
+
+# ---- 体裁 ----
+lang: ja                  # 英語で書く場合は en（標題も英語にすること）
+fontsize: 10.5pt          # 10.5pt〜12pt（範囲外はビルドエラー）
+# mainfont: Noto Serif CJK JP   # 本文（明朝体）
+# sansfont: Noto Sans CJK JP    # 見出し・標題（ゴシック体）
+# section-numbering: "1.1"      # 見出し番号の形式（Typst の numbering 文字列）
+# no-chapter-pagebreak: true    # 章ごとの改ページをやめる
+# toc-depth: 3
+
+# ---- 注と参考文献 ----
+endnotes: false           # true にすると脚注 [^1] を文末注（「注」）にまとめる
+bibliography: references.bib
+# csl: klis/sist02.csl          # 参考文献リストの書式（既定：SIST02）
+# cite-style: chicago-author-date   # 本文中の引用だけ別書式にしたい場合（Typst の組み込み名か CSL パス）
