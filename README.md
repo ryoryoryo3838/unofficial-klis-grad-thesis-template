@@ -16,6 +16,7 @@
 ## ファイル構成
 
 ```
+install.sh        Typst・Pandoc を bin/ に入れる
 compile.sh        組版コマンド（pandoc → typst）
 template.typ      Pandoc 用の Typst テンプレート（標題紙・目次・本文・注・参考文献）
 author.json       学籍番号・氏名・所属
@@ -32,17 +33,18 @@ tools/generate_sortkey.py  ref.bib の note にソートキーを入れる補助
 - [Typst](https://typst.app/) 0.14 系（0.15 以降は引用の表示が崩れます）
 - フォント：Noto Serif CJK JP
 
+Pandoc と Typst は `install.sh` で入れられます（Linux・macOS。Windows は WSL で実行）。条件を満たすものが既にあればそれを使い、なければリポジトリ内の `bin/` に入れます。
+
 ## 組版のしかた
 
 ```sh
+bash install.sh   # 初回のみ
 bash compile.sh
 ```
 
-[Devbox](https://www.jetify.com/devbox) を使う場合は `devbox run -- bash compile.sh` で、対応するバージョンの Pandoc と Typst が自動で使われます。
-
 `output/paper.pdf` に論文の PDF ができます。提出用のファイル名は自分で付けてください（例：`卒論_学籍番号_氏名.pdf`）。
 
-`compile.sh` の中身は次の 1 コマンドです。章のファイルを増やしたら、ここに並べます（並べた順に連結されます）。
+`compile.sh` はリポジトリ直下で実行してください。中では次の pandoc コマンドを実行しています。章のファイルを増やしたら、ここに並べます（並べた順に連結されます）。
 
 ```sh
 pandoc \
