@@ -29,36 +29,16 @@ tools/generate_sortkey.py  ref.bib の note にソートキーを入れる補助
 ## 必要なもの
 
 - [Pandoc](https://pandoc.org/) 3.x
-- [Typst](https://typst.app/) **0.14.2**（0.15 以降では日本語の文書で参考文献が「2005 年」「巻」「号」のように訳され、`#ycite` の表示も崩れます）
+- [Typst](https://typst.app/) 0.14 系（0.15 以降は引用の表示が崩れます）
 - フォント：Noto Serif CJK JP
-- インターネット接続（初回の組版で Typst パッケージ `@preview/enja-bib` を取得します）
-
-[Devbox](https://www.jetify.com/devbox) を使うと、このリポジトリで動作確認したバージョン（Typst 0.14.2・Pandoc）がそろいます。
 
 ## 組版のしかた
 
-### Devbox を使う場合（推奨）
-
 ```sh
-# 初回のみ：Devbox をインストール（https://www.jetify.com/devbox/docs/installing_devbox/）
-curl -fsSL https://get.jetify.com/devbox | bash
-
-cd unofficial-klis-grad-thesis-template
-devbox install              # 初回のみ：Typst 0.14.2 と Pandoc を取得
-devbox run -- bash compile.sh
-```
-
-`devbox shell` に入ってから `bash compile.sh` を実行しても同じです。
-
-### Pandoc と Typst を自分で入れる場合
-
-```sh
-pandoc --version            # 3.x であること
-typst --version             # 0.14.2 であること
 bash compile.sh
 ```
 
-### 出力
+[Devbox](https://www.jetify.com/devbox) を使う場合は `devbox run -- bash compile.sh` で、対応するバージョンの Pandoc と Typst が自動で使われます。
 
 `output/paper.pdf` に論文の PDF ができます。提出用のファイル名は自分で付けてください（例：`卒論_学籍番号_氏名.pdf`）。
 
