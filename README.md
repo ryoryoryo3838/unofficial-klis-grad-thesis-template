@@ -7,130 +7,180 @@
 
 ## 組版例
 
-同梱のサンプル（`metadata.yaml`・`chapters/`・`abstract.md`）をそのままビルドした結果です：[論文本体（PDF）](examples/thesis.pdf)／[抄録（PDF）](examples/abstract.pdf)
+同梱のサンプル（`src/`・`author.json`・`ref.bib`）をそのまま組版した結果です：[PDF](examples/paper.pdf)
 
-| 標題紙（様式 1） | 目次 | 本文 | 抄録（様式 2） |
-|---|---|---|---|
-| ![標題紙](examples/thesis-1.png) | ![目次](examples/thesis-2.png) | ![本文](examples/thesis-3.png) | ![抄録](examples/abstract-1.png) |
+| 標題紙 | 目次 | 本文（引用の例） | 本文（図表） | 注・参考文献 |
+|---|---|---|---|---|
+| ![標題紙](examples/paper-1.png) | ![目次](examples/paper-2.png) | ![本文](examples/paper-3.png) | ![図表](examples/paper-4.png) | ![注・参考文献](examples/paper-5.png) |
 
-| 図表・数式 | 本文末 | 謝辞 | 参考文献 |
-|---|---|---|---|
-| ![図表](examples/thesis-4.png) | ![本文末](examples/thesis-5.png) | ![謝辞](examples/thesis-6.png) | ![参考文献](examples/thesis-7.png) |
+## ファイル構成
 
-`make examples` で作り直せます。
-
-## できること
-
-- 卒業論文本体（標題紙〔様式 1〕・目次・本文・注・参考文献）を 1 つの PDF に組版
-- 抄録（様式 2）を別 PDF で組版（1 ページを超えるとビルドエラー）
-- 本文の分量（12,000 字以上／英文 4,000 語以上）の計数
-- Pandoc の引用記法 `[@key]` と BibTeX による参考文献（既定は SIST02）
-- `@fig:xxx` / `@tbl:xxx` / `@sec:xxx` による図表・節の相互参照
-- 脚注を文末注にまとめるオプション
+```
+compile.sh        組版コマンド（pandoc → typst）
+template.typ      Pandoc 用の Typst テンプレート（標題紙・目次・本文・注・参考文献）
+author.json       学籍番号・氏名・所属
+src/*.md          本文（compile.sh に書いた順に連結）
+ref.bib           参考文献（BibLaTeX）
+sist02.csl        参考文献リストの書式（SIST02。note フィールドの順に並べる）
+figures/          図
+tools/generate_sortkey.py  ref.bib の note にソートキーを入れる補助スクリプト
+```
 
 ## 必要なもの
 
-- [Pandoc](https://pandoc.org/) 3.x（3.11 で動作確認）
-- [Typst](https://typst.app/) 0.14 以降（0.15.1 で動作確認）
-- GNU Make
-- フォント：Noto Serif CJK JP（本文・明朝）と Noto Sans CJK JP（見出し・ゴシック）。別のフォントは `metadata.yaml` で指定できます
+- [Pandoc](https://pandoc.org/) 3.x
+- [Typst](https://typst.app/) **0.14.2**（0.15 以降では日本語の文書で参考文献が「2005 年」「巻」「号」のように訳され、`#ycite` の表示も崩れます）
+- フォント：Noto Serif CJK JP
+- インターネット接続（初回の組版で Typst パッケージ `@preview/enja-bib` を取得します）
 
-[Devbox](https://www.jetify.com/devbox) があれば `devbox shell` で Pandoc・Typst・Make がそろいます（フォントは別途インストールしてください）。
+[Devbox](https://www.jetify.com/devbox) を使うと、このリポジトリで動作確認したバージョン（Typst 0.14.2・Pandoc）がそろいます。
 
-## 使い方
+## 組版のしかた
 
-1. GitHub で **Use this template** を押して自分のリポジトリを作るか、clone する
-2. `metadata.yaml` に標題・卒業年月・学籍番号・氏名・指導教員名などを書く
-3. `chapters/` に本文を Markdown で書く（ファイル名順に連結されます）
-4. `references.bib` に文献を書く（Zotero の Better BibTeX などで書き出したものでよい）
-5. `abstract.md` に抄録本文を書く
-6. ビルドする
+### Devbox を使う場合（推奨）
 
 ```sh
-make            # 論文・抄録・字数計数をまとめて実行
-make thesis     # build/thesis.pdf（論文本体）
-make abstract   # build/abstract.pdf（抄録）
-make count      # 本文の分量を表示
-make typ        # 中間の Typst ソースを build/thesis.typ に書き出す（デバッグ用）
+# 初回のみ：Devbox をインストール（https://www.jetify.com/devbox/docs/installing_devbox/）
+curl -fsSL https://get.jetify.com/devbox | bash
+
+cd unofficial-klis-grad-thesis-template
+devbox install              # 初回のみ：Typst 0.14.2 と Pandoc を取得
+devbox run -- bash compile.sh
 ```
 
-## ディレクトリ構成
+`devbox shell` に入ってから `bash compile.sh` を実行しても同じです。
 
-```
-metadata.yaml     標題紙・抄録・体裁の設定
-chapters/*.md     本文（ファイル名順）
-abstract.md       抄録本文
-references.bib    参考文献
-figures/          図
-klis/             テンプレート本体（通常は編集不要）
-  thesis.typ        論文用 Pandoc テンプレート
-  abstract.typ      抄録用 Pandoc テンプレート
-  crossref.lua      図表・節の相互参照
-  citeyear.lua      年のみの複数引用 [-@a; -@b] を (2004; 2015) にまとめる
-  endnotes.lua      脚注 → 文末注
-  count.lua         本文の分量の計数
-  sist02.csl        SIST02 の CSL スタイル
-examples/         サンプルの組版結果（PDF・PNG）
+### Pandoc と Typst を自分で入れる場合
+
+```sh
+pandoc --version            # 3.x であること
+typst --version             # 0.14.2 であること
+bash compile.sh
 ```
 
-図や `.bib` のパスはリポジトリ直下を基準に書きます（例：`figures/sample.svg`）。
+### 出力
 
-## 書き方の要点
+`output/paper.pdf` に論文の PDF ができます。提出用のファイル名は自分で付けてください（例：`卒論_学籍番号_氏名.pdf`）。
+
+`compile.sh` の中身は次の 1 コマンドです。章のファイルを増やしたら、ここに並べます（並べた順に連結されます）。
+
+```sh
+pandoc \
+    src/1はじめに.md \
+    src/2本論.md \
+    src/3おわりに.md \
+    -o "output/paper.pdf" \
+    --pdf-engine=typst \
+    --metadata-file=author.json \
+    --template=template.typ
+```
+
+うまくいかないときは、`--pdf-engine=typst` と `-o output/paper.pdf` の代わりに `-t typst -s -o output/paper.typ` を指定すると、Pandoc が生成した Typst ソースを確認できます。
+
+## 書き方
+
+### 標題紙の情報
+
+標題・副題・卒業年月は最初の章ファイル（`src/1はじめに.md`）の冒頭に書きます。
+
+```yaml
+---
+title: "大学図書館におけるCiNiiの利用"
+subtitle: "筑波大学附属図書館における事例調査"
+date: "20XX年3月"
+---
+```
+
+学籍番号・氏名・所属は `author.json` に書きます。所属の `+` は改行になります。
+
+```json
+{
+    "author": "春日 花子",
+    "id": "20XXXXXXX",
+    "affiliation": "筑波大学情報学群 + 知識情報・図書館学類"
+}
+```
+
+### 文献の引用
+
+引用は Typst の記法を `` `...`{=typst} `` で囲んで書きます。本文中の引用は著者年方式（APA）、参考文献リストは SIST02 で出力されます。
+
+| 書き方 | 出力 |
+|---|---|
+| `` `@bates_2005`{=typst} `` | (Bates, 2005) |
+| `` `@bates_2005 @hjorland_2007`{=typst} `` | (Bates, 2005; Hjørland, 2007) |
+| `` `@hjorland_2007[p.1448]`{=typst} `` | (Hjørland, 2007, p.1448) |
+| ``Hjørland`#ycite(<hjorland_2007>)`{=typst}`` | Hjørland(2007) |
+| ``Bates`#ycite(<bates_2005>, <bates_2006>)`{=typst}`` | Bates(2005;2006) |
+
+`#ycite` は、著者名を地の文に書いて年だけを括弧で示すときに使います。
+
+### 引用文
+
+短い引用（文中引用）は、かぎ括弧（英文なら “ ”）で括って本文中に書き、直後に出典を付けます。
 
 ```markdown
-# 章見出し
-
-## 節見出し {#sec:method}
-
-括弧付きの引用 [@bates2005]、複数 [@bates2005; @hjorland2007]、ページ指定 [@bates2005, p. 3]。
-
-![図のキャプション](figures/sample.svg){#fig:sample width=60%}
-
-@fig:sample と @{tbl:sample}を参照する。@{sec:method}で述べる。
-
-: 表のキャプション {#tbl:sample}
-
-| 項目 | 件数 |
-|:-----|-----:|
-| 図書 | 120 |
-
-注は脚注記法で書く[^1]。
-
-[^1]: 注の本文。
-
-# 謝辞 {.unnumbered .nocount}
+Bates は情報を “the pattern of organization of matter and energy” と定義している`@bates_2005`{=typst}。
 ```
 
-- 参照キーの直後に日本語が続くときは `@{fig:sample}のように` と波括弧で囲みます（囲まないと日本語までキーと解釈されます）。章・節への参照は「第2章」「2.1節」と表示されます
-- `{.unnumbered}` で番号なし見出しになります。`{.nocount}` を付けた見出しから次の同レベル見出しまでは字数計数から外れます（謝辞・付録用）
-- 引用の形式は、既定では参考文献リストと同じ SIST02 の番号方式です。著者年方式にしたい場合は `metadata.yaml` に `cite-style: apa` などを書きます（Typst の組み込みスタイル名か CSL ファイルのパス）
-- 著者名を地の文に書いて年だけ引用するときは `Bates [-@bates2005]`（著者年方式で「Bates (2005)」）。複数なら `[-@a; -@b]`
-- SIST02 の番号方式ではページ指定（`p. 3`）が本文中に表示されません。必要なら著者年方式を使ってください
+長い一節の引用（ブロック引用）は、行頭に `>` を付けて段落を独立させます。字下げされた段落として組まれます。
+
+```markdown
+Bates`#ycite(<bates_2005>)`{=typst}は情報・知識を次のように定義している。
+
+> Information 1 is defined as the pattern of organization of matter and energy. ...
+```
+
+### 注
+
+注は文末（参考文献の前）に「注」としてまとめて出力されます。
+
+```markdown
+研究会が始まっている。`#endnote[知識組織論研究会. https://sites.google.com/view/korgj/ (参照 2026-1-5)]`{=typst}
+```
+
+### 改ページ
+
+章の終わりで改ページするには、章ファイルの末尾に次の 1 行を書きます。
+
+```markdown
+`#pagebreak()`{=typst}
+```
+
+### 参考文献の並び順
+
+`sist02.csl` は、参考文献を `ref.bib` の各文献の `note` フィールドの順に並べます。`note` に著者名（日本語文献なら読みのひらがな）を入れてください。
+
+```bibtex
+@book{nemoto_2017,
+  title  = {情報リテラシーのための図書館：日本の教育制度と図書館の改革},
+  author = {根本, 彰},
+  date   = {2017},
+  note   = {ねもと}
+}
+```
+
+`tools/generate_sortkey.py` は、`note` にソートキーを自動で入れる補助スクリプトです（`bibtexparser` と `pykakasi` が必要）。
+
+```sh
+python tools/generate_sortkey.py ref.bib
+```
 
 ## 書式との対応
 
 | 卒業論文書式の要件 | テンプレートでの扱い |
 |---|---|
-| A4 縦・横書き・左綴じ | A4、余白 30mm（縦書きには非対応） |
-| 一段組、10.5〜12pt で統一 | 一段組。`fontsize` の既定は 10.5pt で、範囲外ならビルドエラー |
+| A4 縦・横書き | A4、余白 30mm |
+| 一段組、10.5〜12pt で統一 | 一段組、Noto Serif CJK JP 10.5pt |
 | 標題紙・目次・本文・参考文献を含む | 標題紙と目次は自動生成。参考文献は本文で引用した文献から自動生成 |
-| 標題紙に標題・卒業年月・学籍番号・氏名・所属（様式 1） | `metadata.yaml` の `title` / `subtitle` / `date` / `student-id` / `author` / `affiliation` |
-| 副題は全角ダッシュ（英語は em dash）で挟む | 自動（`―副題―`／`—Subtitle—`） |
-| 標題と本文の言語を一致させる | `lang: ja` / `lang: en` で見出し語・既定フォントが切り替わる。標題の言語は自分で合わせる |
-| 本文 12,000 字以上（英文 4,000 語以上） | `make count`。注・図表・数式・引用・謝辞（`.nocount`）を除き、空白を除いた文字数を数える |
-| 1 つの PDF で提出、セキュリティ設定なし、フォント埋め込み | Typst の出力は暗号化なし・全フォント埋め込み |
-| 抄録：標題はゴシック 12pt 中央、氏名・本文・指導教員名は明朝 10.5pt、氏名と指導教員名は右寄せ | `klis/abstract.typ` |
-| 抄録：余白 30mm、用紙上端から本文上端まで 60mm、1 ページ | 本文の開始位置を 60mm に固定。標題が 60mm にはみ出す場合と 2 ページ目に及ぶ場合はビルドエラー |
+| 標題紙に標題・卒業年月・学籍番号・氏名・所属（様式 1） | YAML の `title` / `subtitle` / `date` と `author.json` |
+| 副題は全角ダッシュで挟む | 自動（`―副題―`） |
+| 本文 12,000 字以上（英文 4,000 語以上） | 自動では数えません。各自で確認してください |
+| 1 つの PDF、セキュリティ設定なし、フォント埋め込み | Typst の出力は暗号化なし・全フォント埋め込み |
 
-`make count` の値は目安です。何を本文に数えるかに迷う場合は指導教員に確認してください。
-
-## 既知の制限
-
-- 縦書き・右綴じには対応していません
-- SIST02 の CSL は編者（editor）だけの文献で編者名を出力しません
-- 中間ファイル `build/thesis.typ` を直接 `typst compile` すると、図のパスがずれます。Makefile と同じくリポジトリ直下を `--root` にして標準入力から渡してください
+抄録（様式 2）は論文とは別に、学類配布の Word テンプレートで作成してください。
 
 ## ライセンス
 
-- テンプレート・フィルタ・Makefile：[MIT License](LICENSE)
-- `klis/sist02.csl`：[Citation Style Language styles](https://github.com/citation-style-language/styles) より。CC BY-SA 3.0（作者：Shoji Takahashi ほか）
+- テンプレート・スクリプト：[MIT License](LICENSE)
+- `sist02.csl`：[Citation Style Language styles](https://github.com/citation-style-language/styles) の SIST02 を元に、並び順を変更したもの。CC BY-SA 3.0（原作者：Shoji Takahashi ほか）
