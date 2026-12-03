@@ -1,4 +1,4 @@
-# klis-thesis-pandoc-typst
+# unofficial-klis-grad-thesis-template
 
 筑波大学 情報学群 知識情報・図書館学類（KLIS）の卒業論文を、**Markdown で書いて Pandoc + Typst で PDF に組版する**ための非公式テンプレートです。
 
