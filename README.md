@@ -5,6 +5,20 @@
 > [!IMPORTANT]
 > **非公式**のテンプレートです。学類・大学とは無関係で、書式への適合を保証しません。提出前に必ず最新の[卒業論文書式](https://klis.tsukuba.ac.jp/klis-info/wp-content/uploads/2026/04/thesisformat_20260422.pdf)と指導教員の指示を確認してください。
 
+## 組版例
+
+同梱のサンプル（`metadata.yaml`・`chapters/`・`abstract.md`）をそのままビルドした結果です：[論文本体（PDF）](examples/thesis.pdf)／[抄録（PDF）](examples/abstract.pdf)
+
+| 標題紙（様式 1） | 目次 | 本文 | 抄録（様式 2） |
+|---|---|---|---|
+| ![標題紙](examples/thesis-1.png) | ![目次](examples/thesis-2.png) | ![本文](examples/thesis-3.png) | ![抄録](examples/abstract-1.png) |
+
+| 図表・数式 | 本文末 | 謝辞 | 参考文献 |
+|---|---|---|---|
+| ![図表](examples/thesis-4.png) | ![本文末](examples/thesis-5.png) | ![謝辞](examples/thesis-6.png) | ![参考文献](examples/thesis-7.png) |
+
+`make examples` で作り直せます。
+
 ## できること
 
 - 卒業論文本体（標題紙〔様式 1〕・目次・本文・注・参考文献）を 1 つの PDF に組版
@@ -55,6 +69,7 @@ klis/             テンプレート本体（通常は編集不要）
   endnotes.lua      脚注 → 文末注
   count.lua         本文の分量の計数
   sist02.csl        SIST02 の CSL スタイル
+examples/         サンプルの組版結果（PDF・PNG）
 ```
 
 図や `.bib` のパスはリポジトリ直下を基準に書きます（例：`figures/sample.svg`）。

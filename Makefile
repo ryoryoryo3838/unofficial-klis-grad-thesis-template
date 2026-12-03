@@ -7,7 +7,7 @@ CHAPTERS := $(sort $(wildcard chapters/*.md))
 KLIS     := $(wildcard klis/*)
 PANDOC_OPTS := --metadata-file=metadata.yaml -t typst --standalone
 
-.PHONY: all thesis abstract count typ clean
+.PHONY: all thesis abstract count typ examples clean
 all: thesis abstract count
 
 thesis: $(BUILD)/thesis.pdf
@@ -32,6 +32,14 @@ count:
 typ:
 	@mkdir -p $(BUILD)
 	$(PANDOC) $(PANDOC_OPTS) --template=klis/thesis.typ --lua-filter=klis/crossref.lua --lua-filter=klis/endnotes.lua $(CHAPTERS) -o $(BUILD)/thesis.typ
+
+# README 用の組版例（examples/）を作り直す（pdftoppm が必要）
+examples: thesis abstract
+	@mkdir -p examples
+	cp $(BUILD)/thesis.pdf $(BUILD)/abstract.pdf examples/
+	rm -f examples/*.png
+	pdftoppm -r 60 -png examples/thesis.pdf examples/thesis
+	pdftoppm -r 60 -png examples/abstract.pdf examples/abstract
 
 clean:
 	rm -rf $(BUILD)
