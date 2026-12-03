@@ -9,7 +9,7 @@
 
 同梱のサンプル（`src/`・`author.json`・`ref.bib`）をそのまま組版した結果です：[PDF](examples/paper.pdf)
 
-| 標題紙 | 目次 | 本文（引用の例） | 図表・引用記法の一覧表 | 注・参考文献 |
+| 標題紙 | 目次 | 本文（引用記法の一覧表・引用文） | 本文（図表） | 注・参考文献 |
 |---|---|---|---|---|
 | ![標題紙](examples/paper-1.png) | ![目次](examples/paper-2.png) | ![本文](examples/paper-3.png) | ![図表](examples/paper-4.png) | ![注・参考文献](examples/paper-5.png) |
 
